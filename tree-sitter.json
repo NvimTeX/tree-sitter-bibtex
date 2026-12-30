@@ -4,8 +4,10 @@
     {
       "name": "bibtex",
       "scope": "source.bibtex",
-      "file-types": [ "bib" ],
-      "injection-regex": "^bibtex$"
+      "file-types": ["bib"],
+      "injection-regex": "^bibtex$",
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm"
     }
   ],
   "metadata": {
@@ -13,22 +15,9 @@
     "license": "MIT",
     "description": "BibTeX grammar for tree-sitter",
     "authors": [
-      {
-        "name": "Patrick Förster",
-        "email": "patrick.foerster@outlook.de"
-      }
+      { "name": "Patrick Förster", "email": "patrick.foerster@outlook.de" }
     ],
-    "links": {
-      "repository": "https://github.com/latex-lsp/tree-sitter-bibtex"
-    }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
+    "links": { "repository": "https://github.com/NvimTeX/tree-sitter-bibtex" },
+    "namespace": "io.github.NvimTeX"
   }
 }

@@ -27,7 +27,7 @@ const IDENTIFIER = seq(IDENTIFIER_FIRST, repeat(IDENTIFIER_LATER));
     - it will be recognised if the `extras` property is added though
 */
 
-module.exports = grammar({
+export default grammar({
   name: 'bibtex',
   rules: {
     document: $ => repeat(choice($._command_or_entry, $.junk)),

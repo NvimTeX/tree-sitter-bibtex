@@ -1,28 +1,28 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
 build-backend = "setuptools.build_meta"
+requires = [ "setuptools>=62.4.0", "wheel" ]
 
 [project]
-name = "tree-sitter-bibtex"
-description = "BibTeX grammar for tree-sitter"
-version = "0.1.0"
-keywords = ["incremental", "parsing", "tree-sitter", "bibtex"]
+authors = [ { name = "Patrick Förster", email = "patrick.foerster@outlook.de" } ]
 classifiers = [
   "Intended Audience :: Developers",
   "Topic :: Software Development :: Compilers",
   "Topic :: Text Processing :: Linguistic",
   "Typing :: Typed",
 ]
-authors = [{ name = "Patrick Förster", email = "patrick.foerster@outlook.de" }]
-requires-python = ">=3.10"
+description = "BibTeX grammar for tree-sitter"
+keywords = [ "incremental", "parsing", "tree-sitter", "bibtex" ]
 license.text = "MIT"
+name = "tree-sitter-bibtex"
 readme = "README.md"
+requires-python = ">=3.10"
+version = "0.1.0"
 
 [project.urls]
-Homepage = "https://github.com/latex-lsp/tree-sitter-bibtex"
+Homepage = "https://github.com/NvimTeX/tree-sitter-bibtex"
 
 [project.optional-dependencies]
-core = ["tree-sitter~=0.24"]
+core = [ "tree-sitter~=0.24" ]
 
 [tool.cibuildwheel]
 build = "cp310-*"

@@ -1,63 +1,56 @@
 {
   "name": "tree-sitter-bibtex",
   "version": "0.1.0",
-  "description": "Tree-sitter Grammar for BibTeX",
-  "main": "bindings/node",
-  "scripts": {
-    "generate": "tree-sitter generate",
-    "test": "tree-sitter test",
-    "test:update": "tree-sitter test --update",
-    "install": "node-gyp-build",
-    "prebuildify": "prebuildify --napi --strip"
-  },
+  "description": "BibTeX grammar for tree-sitter",
+  "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/latex-lsp/tree-sitter-bibtex.git"
+    "url": "git+https://github.com/NvimTeX/tree-sitter-bibtex.git"
   },
+  "license": "MIT",
+  "author": {
+    "name": "Patrick Förster",
+    "email": "patrick.foerster@outlook.de"
+  },
+  "main": "bindings/node",
+  "types": "bindings/node",
   "keywords": [
+    "incremental",
+    "parsing",
     "tree-sitter",
-    "latex",
-    "bibtex",
-    "parser"
+    "bibtex"
   ],
   "files": [
     "grammar.js",
+    "tree-sitter.json",
     "binding.gyp",
     "prebuilds/**",
     "bindings/node/*",
     "queries/*",
-    "src/**"
+    "src/**",
+    "*.wasm"
   ],
-  "author": "Patrick Förster <patrick.foerster@outlook.de>",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/latex-lsp/tree-sitter-bibtex/issues"
-  },
-  "homepage": "https://github.com/latex-lsp/tree-sitter-bibtex#readme",
   "dependencies": {
-    "node-addon-api": "^8.0.0",
-    "node-gyp-build": "^4.8.0"
+    "node-addon-api": "^8.5.0",
+    "node-gyp-build": "^4.8.4"
+  },
+  "devDependencies": {
+    "prebuildify": "^6.0.1",
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {
-    "tree-sitter": "^0.22.4"
+    "tree-sitter": "^0.25.0"
   },
   "peerDependenciesMeta": {
-    "tree_sitter": {
+    "tree-sitter": {
       "optional": true
     }
   },
-  "devDependencies": {
-    "prettier": "^3.0.3",
-    "tree-sitter-cli": "0.25.3",
-    "prebuildify": "^6.0.0"
-  },
-  "tree-sitter": [
-    {
-      "scope": "source.bibtex",
-      "file-types": [
-        "bib"
-      ],
-      "injection-regex": "bibtex"
-    }
-  ]
+  "scripts": {
+    "install": "node-gyp-build",
+    "prestart": "tree-sitter build --wasm",
+    "start": "tree-sitter playground",
+    "test": "node --test bindings/node/*_test.js"
+  }
 }
