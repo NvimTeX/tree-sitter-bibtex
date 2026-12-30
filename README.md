@@ -20,6 +20,8 @@ Patrick Förster. The nodes are the same, with these changes:
 - Comments with `%` in an entry, which Biber knows, are the new node `line_comment`.
 - Names of fields and strings can have letters that are not in ASCII.
 - An entry that isn't finished yet ends at the next one, and a field can lack its value.
+- The closing delimiters of entries, strings, preambles and values have the field `end`, so
+  that a query can tell which ones aren't finished.
 - Quotes can be in the argument of a command, and email addresses in the text between
   entries.
 - The queries are those of nvim-treesitter for Neovim, with LaTeX in the values of fields.

@@ -15,7 +15,8 @@ const IDENTIFIER = /[^\s"#%'(),={}0-9][^\s"#%'(),={}]*/;
 
 // Without its closing delimiter, all that is open ends at the next entry; see
 // src/scanner.c.
-const end = ($, delimiter) => choice(delimiter, $._missing_end);
+const end = ($, delimiter) =>
+  choice(field("end", delimiter), $._missing_end);
 
 const enclosed = ($, content) =>
   choice(seq("{", content, end($, "}")), seq("(", content, end($, ")")));
@@ -98,7 +99,7 @@ export default grammar({
 
     token: ($) =>
       choice(
-        $._group,
+        seq("{", optional($._text), end($, "}")),
         seq(
           '"',
           repeat(choice($._group, $.quote_word, $.command)),
@@ -110,8 +111,11 @@ export default grammar({
 
     number: ($) => /[0-9]+/,
 
+    _text: ($) => repeat1(choice($._group, $.brace_word, $.command)),
+
+    // Without the field, which would also be one of the token around it
     _group: ($) =>
-      seq("{", repeat(choice($._group, $.brace_word, $.command)), end($, "}")),
+      seq("{", optional($._text), choice("}", $._missing_end)),
 
     brace_word: ($) => /[^{}\\\s]+/,
 
