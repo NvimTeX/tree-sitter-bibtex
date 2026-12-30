@@ -13,7 +13,16 @@ A Tree-sitter parser for BibTeX files.
 
 This is a fork of
 [latex-lsp/tree-sitter-bibtex](https://github.com/latex-lsp/tree-sitter-bibtex) by
-Patrick Förster.
+Patrick Förster. The nodes are the same, with these changes:
+
+- There can be blanks before the key of an entry, and there can be more than one comma
+  between fields.
+- Comments with `%` in an entry, which Biber knows, are the new node `line_comment`.
+- Names of fields and strings can have letters that are not in ASCII.
+- An entry that isn't finished yet ends at the next one, and a field can lack its value.
+- Quotes can be in the argument of a command, and email addresses in the text between
+  entries.
+- The queries are those of nvim-treesitter for Neovim, with LaTeX in the values of fields.
 
 ## References
 

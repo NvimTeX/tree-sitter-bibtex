@@ -1,0 +1,157 @@
+==================
+Unfinished value before an entry
+==================
+
+@article{a,
+  title = {B {c
+
+@book{b,
+  year = 2020,
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (brace_word)
+          (brace_word)))))
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (number))))))
+
+==================
+Unfinished quotes before an entry
+==================
+
+@article{a,
+  title = "B
+
+@book{b}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (quote_word)))))
+  (entry
+    (entry_type)
+    (key_brace)))
+
+==================
+Unfinished field before an entry
+==================
+
+@article{a,
+  title =
+@article{b,
+  title
+@article{c
+@article{
+@book{d}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)))
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)))
+  (entry
+    (entry_type)
+    (key_brace))
+  (entry
+    (entry_type))
+  (entry
+    (entry_type)
+    (key_brace)))
+
+==================
+Unfinished string before an entry
+==================
+
+@string{a = "b"
+
+@book{b}
+
+---
+
+(document
+  (string
+    (string_type)
+    (identifier)
+    (value
+      (token
+        (quote_word))))
+  (entry
+    (entry_type)
+    (key_brace)))
+
+==================
+Unfinished value at the end
+==================
+
+@article{a,
+  title = {B
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (brace_word))))))
+
+==================
+At signs in a value
+==================
+
+@article{a,
+  title = {me@example.org @book{b}
+    @ c
+    @d e},
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (brace_word))))))

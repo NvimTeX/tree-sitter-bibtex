@@ -25,10 +25,6 @@
         {
           "type": "command",
           "named": true
-        },
-        {
-          "type": "quote_word",
-          "named": true
         }
       ]
     }
@@ -81,7 +77,7 @@
       },
       "key": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "key_brace",
@@ -121,7 +117,7 @@
       },
       "value": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "value",
@@ -294,6 +290,11 @@
   {
     "type": "key_paren",
     "named": true
+  },
+  {
+    "type": "line_comment",
+    "named": true,
+    "extra": true
   },
   {
     "type": "number",

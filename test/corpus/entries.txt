@@ -1,0 +1,312 @@
+==================
+Entry
+==================
+
+@article{key:2020,
+  author = {M{\"u}ller, A. and B},
+  title = "The {Long} title",
+  year = 2020,
+  month = jan # "~1",
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (brace_word)
+          (command
+            (command_name))
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (brace_word))))
+    (field
+      (identifier)
+      (value
+        (token
+          (quote_word)
+          (brace_word)
+          (quote_word))))
+    (field
+      (identifier)
+      (value
+        (token
+          (number))))
+    (field
+      (identifier)
+      (value
+        (token
+          (identifier))
+        (token
+          (quote_word))))))
+
+==================
+Entry in parentheses, without a last comma
+==================
+
+@Book(key,
+  title = {A (b)}
+)
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_paren)
+    (field
+      (identifier)
+      (value
+        (token
+          (brace_word)
+          (brace_word))))))
+
+==================
+Blanks around the key
+==================
+
+@article{ key ,
+  year = 2020
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (number))))))
+
+==================
+Entry without a key or fields
+==================
+
+@article{,
+  year = 2020
+}
+@book{}
+@set{a}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (field
+      (identifier)
+      (value
+        (token
+          (number)))))
+  (entry
+    (entry_type))
+  (entry
+    (entry_type)
+    (key_brace)))
+
+==================
+Several commas
+==================
+
+@article{a,,
+  year = 2020,,
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (number))))))
+
+==================
+Comments in an entry
+==================
+
+@article{ % one
+  a, % two
+  % title = {Two},
+  title = % three
+    {Three}, % four
+  year = 2020 % five
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (line_comment)
+    (key_brace)
+    (line_comment)
+    (line_comment)
+    (field
+      (identifier)
+      (line_comment)
+      (value
+        (token
+          (brace_word))))
+    (line_comment)
+    (field
+      (identifier)
+      (value
+        (token
+          (number))))
+    (line_comment)))
+
+==================
+Comment instead of a comma
+:error
+==================
+
+@article{a,
+  year = 2020 % one
+  month = jan
+}
+
+---
+
+
+
+==================
+Names that are not in ASCII
+==================
+
+@article{a,
+  schlüssel = größe,
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (identifier))))))
+
+==================
+Percent signs in a value
+==================
+
+@article{a,
+  title = {5 % of 10\%},
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (brace_word)
+          (command
+            (command_name)))))))
+
+==================
+Quotes in the argument of a command
+==================
+
+@article{a,
+  title = {\emph{"b"}},
+  note = "\emph{"c"}",
+}
+
+---
+
+(document
+  (entry
+    (entry_type)
+    (key_brace)
+    (field
+      (identifier)
+      (value
+        (token
+          (command
+            (command_name)
+            (brace_word)))))
+    (field
+      (identifier)
+      (value
+        (token
+          (command
+            (command_name)
+            (brace_word)))))))
+
+==================
+Strings and preambles
+==================
+
+@string{a = "b"}
+@STRING(c = {d})
+@preamble{"\newcommand{\x}{y}" # a}
+
+---
+
+(document
+  (string
+    (string_type)
+    (identifier)
+    (value
+      (token
+        (quote_word))))
+  (string
+    (string_type)
+    (identifier)
+    (value
+      (token
+        (brace_word))))
+  (preamble
+    (preamble_type)
+    (value
+      (token
+        (command
+          (command_name)
+          (command
+            (command_name)))
+        (brace_word))
+      (token
+        (identifier)))))
+
+==================
+Text between entries
+==================
+
+By me@example.org
+@comment{x}
+% not commented out for BibTeX: %@book{a}
+
+---
+
+(document
+  (junk)
+  (comment)
+  (junk)
+  (entry
+    (entry_type)
+    (key_brace)))
